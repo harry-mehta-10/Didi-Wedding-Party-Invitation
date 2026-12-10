@@ -21,7 +21,7 @@
 <script>
 const CONFIG = {
   // Photos live in the SAME folder as index.html. Names are matched loosely (.jpeg / .jpg / .png, Pic1 or pic1).
-  images: { venue: 'Pic5', stay: 'mkhotel' },
+  images: { venue: 'Pic5', stay: 'mkhotel', prog: 'Pic6' },
   imageFallback: { stay: 'https://mkhotel.com/Suite-Room-11.jpg' },   // used until you save your own mkhotel.jpg
   countdownTo: '2027-02-13T18:00:00+05:30',            // Party start, IST
   rsvpUrl: 'https://script.google.com/macros/s/AKfycbxvmA3gxl_-Ka9RXl_0NCLLxLlq63HdtHicYLlqb9sJhB_GPu4EJHywCmn6uUkINS9O-g/exec',   // <- paste your Google Apps Script "Web app" URL here (ends with /exec). See rsvp-apps-script.gs
@@ -479,6 +479,22 @@ footer.end{padding:100px 0 calc(120px + env(safe-area-inset-bottom,0px))}
 footer.end .credit{position:absolute;right:14px;bottom:calc(10px + env(safe-area-inset-bottom,0px));margin:0;z-index:3;display:flex;align-items:baseline;gap:6px;white-space:nowrap}
 footer.end .credit small{display:inline;font-size:.5rem;letter-spacing:.2em;color:#fff;opacity:.8}
 footer.end .credit span{font-size:1.35rem;padding:0;border:0;line-height:1;color:#F6DFA0}
+/* ============ v7: closing page fills the screen + credit ============ */
+footer.end{min-height:100vh;min-height:100svh;display:grid;align-items:center;padding:90px 0 calc(130px + env(safe-area-inset-bottom,0px))}
+footer.end .credit{position:absolute;left:0;right:0;bottom:0;margin:0;z-index:3;display:flex;flex-direction:column;align-items:center;gap:0;padding:46px 16px calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(40,4,10,0),rgba(40,4,10,.72));white-space:nowrap;text-align:center}
+footer.end .credit small{display:flex;align-items:center;gap:10px;font-size:.54rem;letter-spacing:.34em;text-transform:uppercase;color:#fff;opacity:.9}
+footer.end .credit small::before,footer.end .credit small::after{content:"";width:28px;height:1px;background:#F6DFA0;opacity:.7}
+footer.end .credit span{font-size:1.75rem;line-height:1.15;color:#F6DFA0;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+/* ============ v8: one programme card + music button ============ */
+.vgrid.one{grid-template-columns:1fr;max-width:560px}
+.mbtn{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;width:46px;height:46px;padding:0;border-radius:50%;border:1px solid rgba(246,223,160,.9);background:rgba(110,12,24,.92);color:#F6DFA0;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(40,0,6,.35);-webkit-tap-highlight-color:transparent;transition:transform .2s}
+.mbtn:active{transform:scale(.92)}
+.mbtn svg{width:24px;height:24px}
+.mbtn .slash{display:none}
+.mbtn.off .slash{display:block}.mbtn.off .waves{display:none}
+.mbtn:not(.off)::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid rgba(246,223,160,.55);animation:ring 2.2s ease-out infinite}
+@keyframes ring{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.25);opacity:0}}
+@media(prefers-reduced-motion:reduce){.mbtn::after{animation:none!important}}
 </style>
 </head>
 <body>
@@ -556,6 +572,11 @@ footer.end .credit span{font-size:1.35rem;padding:0;border:0;line-height:1;color
     </ul>
   </div>
 </nav>
+
+<audio id="bgm" src="audio.mp3" preload="auto" playsinline></audio>
+<button id="musicBtn" class="mbtn" type="button" aria-label="Mute music" aria-pressed="false" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor"/><g class="waves" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/><path d="M18 7a7 7 0 0 1 0 10"/></g><path class="slash" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+</button>
 
 <main id="top">
 
@@ -644,23 +665,14 @@ footer.end .credit span{font-size:1.35rem;padding:0;border:0;line-height:1;color
 <section id="programme">
   <div class="wrap">
     <div class="head reveal"><p class="eyebrow">The evening</p><h2>Celebration Programme</h2><div class="diamond"><svg><use href="#i-dia"/></svg></div></div>
-    <div class="vgrid">
+    <div class="vgrid one">
       <article class="card venue reveal">
-        <div class="vimg pimg"><span class="pic-ic"><svg><use href="#i-cake"/></svg></span><span class="wm wm-r">7:00 PM</span></div>
+        <div class="vimg"><img data-img="prog" alt="The celebration"><span class="wm wm-l">The Celebration</span></div>
         <div class="body">
-          <p class="eyebrow">Celebration programme</p>
-          <h3>Cake Cutting</h3>
+          <p class="eyebrow">Saturday, 13th February 2027</p>
+          <h3>Celebration</h3>
           <p><svg><use href="#i-pin"/></svg>Festyn Era Resort, Verka Bypass, Amritsar</p>
-          <div class="when"><div><b>Date</b><span>Saturday, 13th Feb 2027</span></div><div><b>Time</b><span>7:00 PM</span></div></div>
-        </div>
-      </article>
-      <article class="card venue reveal">
-        <div class="vimg pimg"><span class="pic-ic"><svg><use href="#i-plate"/></svg></span><span class="wm wm-l"><span class="wm wm-r">8:00 PM</span></div>
-        <div class="body">
-          <p class="eyebrow">Celebration programme</p>
-          <h3>Dinner</h3>
-          <p><svg><use href="#i-pin"/></svg>Festyn Era Resort, Verka Bypass, Amritsar</p>
-          <div class="when"><div><b>Date</b><span>Saturday, 13th Feb 2027</span></div><div><b>Time</b><span>8:00 PM</span></div></div>
+          <div class="when"><div><b>Cake Cutting</b><span>7:00 PM</span></div><div><b>Dinner</b><span>8:00 PM</span></div></div>
         </div>
       </article>
     </div>
@@ -755,7 +767,7 @@ footer.end .credit span{font-size:1.35rem;padding:0;border:0;line-height:1;color
     <p class="sig reveal">Muskan &amp; Sukh</p>
     <p class="with reveal">With love,<br>Mehta, Dutta &amp; Kataria Family</p>
   </div>
-  <div class="credit"><small>Created by</small><span>Harry Mehta</span></div>
+  <div class="credit"><small>Created by</small><span>Hardik Mehta</span></div>
 </footer>
 </main>
 
@@ -972,6 +984,32 @@ fm.addEventListener('submit', async e => {
 })();
 </script>
 <script>
+/* ---------- Background music: loops 0:23 -> 1:25 of audio.mp3 ---------- */
+(() => {
+  const a = document.getElementById('bgm'), b = document.getElementById('musicBtn'), START = 23, END = 85;
+  let wantOn = true, started = false, fade;
+  const label = () => { b.classList.toggle('off', !wantOn); b.setAttribute('aria-pressed', String(!wantOn)); b.setAttribute('aria-label', wantOn ? 'Mute music' : 'Play music'); };
+  const seek = () => { try { a.currentTime = START; } catch (e) {} };
+  function play() {
+    a.volume = 0; const p = a.play();
+    if (p && p.catch) p.catch(() => { wantOn = false; label(); });
+    clearInterval(fade); let v = 0; fade = setInterval(() => { v = Math.min(.7, v + .05); a.volume = v; if (v >= .7) clearInterval(fade); }, 100);
+  }
+  window.startMusic = () => {
+    if (started) return; started = true; b.hidden = false; label();
+    if (a.readyState >= 1) seek(); else a.addEventListener('loadedmetadata', seek, { once: true });
+    play();
+  };
+  a.addEventListener('error', () => { b.hidden = true; started = true; });
+  setInterval(() => { if (!a.paused && (a.currentTime >= END || a.currentTime < START - 1)) seek(); }, 120);
+  b.addEventListener('click', () => {
+    wantOn = !wantOn; label();
+    if (wantOn) { if (a.currentTime < START || a.currentTime >= END) seek(); play(); } else { clearInterval(fade); a.pause(); }
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) a.pause(); else if (started && wantOn) play(); });
+})();
+</script>
+<script>
 /* ---------- Royal doors gate: build halo, open on tap, unlock scroll ---------- */
 (() => {
   const g = document.getElementById('gate'), root = document.documentElement;
@@ -984,6 +1022,7 @@ fm.addEventListener('submit', async e => {
   let opened = false;
   function openGate() {
     if (opened) return; opened = true;
+    if (window.startMusic) window.startMusic();
     window.scrollTo({ top: 0, behavior: 'instant' });
     g.classList.add('open');                                         // stage 1 seal fades, stage 2 doors swing
     const hs = [...document.querySelectorAll('.hero .reveal')];      // replay the hero entrance behind the doors
