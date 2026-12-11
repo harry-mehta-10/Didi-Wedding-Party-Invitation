@@ -986,7 +986,7 @@ fm.addEventListener('submit', async e => {
 <script>
 /* ---------- Background music: loops 0:23 -> 1:25 of audio.mp3 ---------- */
 (() => {
-  const a = document.getElementById('bgm'), b = document.getElementById('musicBtn'), START = 23, END = 85;
+  const a = document.getElementById('bgm'), b = document.getElementById('musicBtn'), START = 21, END = 85;
   let wantOn = true, started = false, fade;
   const label = () => { b.classList.toggle('off', !wantOn); b.setAttribute('aria-pressed', String(!wantOn)); b.setAttribute('aria-label', wantOn ? 'Mute music' : 'Play music'); };
   const seek = () => { try { a.currentTime = START; } catch (e) {} };
